@@ -1,0 +1,20 @@
+{
+  "checks": 14,
+  "passed": [
+    "App loads; warped sprite data and overlay are removed",
+    "Approved Cookie artwork is byte-identical to the previous version",
+    "Idle motion visibly translates the intact image without scale or skew",
+    "Repeat taps use a rigid lift and heart, then return to idle without a toast",
+    "Quiet mode and system Reduce Motion disable all Cookie motion",
+    "Meeting planner still saves internal audience, objective, and agenda",
+    "Opening retains internal dialogue; primary action visible without explanatory panels",
+    "Optional delivery help and existing ElevenLabs settings remain accessible",
+    "Speaking uses static Cookie and preserves explicit transcription opt-in",
+    "Microphone errors remain visible",
+    "Three connected exercises, transcript edits, feedback, and completion rewards work",
+    "30-minute route and save/resume retain answers without repeated notes",
+    "No horizontal overflow at 320, 390, 430, or 1440px; artwork proportions remain intact",
+    "No JavaScript page errors across the tested flows"
+  ],
+  "mode": "In-memory Chromium, mocked storage and microphone capability; no provider calls or physical iPhone test."
+}

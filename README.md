@@ -1,3 +1,9 @@
+# Latest release: clean interface and safe motion
+
+See `CLEAN-UPDATE.md` for this update and current testing limits. Existing deployments only need the two files in `CookieBreak-Clean.zip`. The voice and transcription backend is unchanged.
+
+---
+
 # Cookie Break - automatic transcription update
 
 For the already-working ElevenLabs version of Cookie Break:

@@ -1,12 +1,8 @@
 {
-  "revision": "animated Cookie, based on meeting context and automatic transcription",
-  "node_tests": 43,
-  "passed": 43,
-  "failed": 0,
-  "browser_in_memory_checks": 5,
-  "browser_http_navigation": "blocked by environment",
-  "client_logic": "in-memory Chromium with mocked storage and text responses; recording CSS state checked by class",
-  "provider_responses": "mocked",
-  "deployed": false,
-  "physical_iphone_tested": false
+  "release": "clean-motion-20261217-v3",
+  "node_checks_passed": 43,
+  "browser_groups_passed": 14,
+  "live_services_tested": false,
+  "physical_iphone_tested": false,
+  "browser_environment": "In-memory Chromium with mocked storage and microphone capability"
 }

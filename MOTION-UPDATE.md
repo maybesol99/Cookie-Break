@@ -1,18 +1,31 @@
-# Cookie Break — animated mascot update
+# Cookie Break - clean interface and safe motion
 
-This update is based on the Meeting Context edition. It preserves the approved border-collie artwork, logo, colors, typography, meeting-specific conversation templates, review data and rewards. No new network requests are made by the animation.
+Release: clean-motion-20261217-v3
 
-## Update your existing GitHub/Netlify site
-1. Export a backup in Cookie Break Settings first.
-2. Extract CookieBreak-Animated.zip. Upload/replace the three files at these paths: `public/index.html`, `public/sw.js`, `netlify/functions/transcribe.mjs`. The transcription function is the same one from the transcription update; including it makes this patch cumulative for users who skipped that update. Keep all other existing project files.
-3. Commit to the branch Netlify deploys. Wait for the successful published deploy. If an old offline shell remains, finish your recording and close/reopen all app tabs and Home Screen windows. Do not clear local storage just to update.
-4. No changes to the existing voice ID, ElevenLabs API key, site passphrase or other environment variables are required. For automatic transcription, the existing API key must also have Speech to Text permission and credits; enable automatic transcription in the Speak step and provide consent. The server endpoint uses the existing passphrase. Recordings are only submitted with consent. Text feedback still does not assess pronunciation or intonation.
+## Install this update
 
-## Mascot motion
-- Cookie moves gently when Home appears. Tap Cookie for a small bounce and a heart.
-- Cookie gives a subtle nod when a speaking exercise opens and a short listening motion during recording.
-- A completed session and the end of recall reviews give Cookie a small celebratory movement. The mango reward also pops when present.
-- Animations use CSS transforms on the original drawings, not a redrawn frame-by-frame character or video. Automatic animation sequences finish within five seconds, and do not shift the layout. Quiet mode and system reduced-motion settings turn them off.
+1. Replace `public/index.html` and `public/sw.js` in your existing GitHub project with the files in `CookieBreak-Clean.zip`. Keep the rest of your repository.
+2. Commit the update and let your existing deployment finish publishing.
+3. Close other Cookie Break tabs/Home Screen windows and reopen the published site if the old interface is still visible. The new review button says **Continue** and no longer shows a **Next in this meeting** preview.
+
+No API key, voice ID, passphrase, environment variable, or backend function changes are needed. Do not clear browser website data: it contains local learning progress. The updated service worker uses a new app-shell cache, but does not reset user data or force an update during an active recording.
+
+## What changed
+
+- The warped 13-frame sprite is removed completely. The approved Cookie artwork itself is byte-identical to the previous release.
+- Home uses a small rigid lift. Tapping produces a lift/tilt and a separate heart. There is no face warping, scale change, or artificial eye animation.
+- Cookie stays still during listening, speaking, and review. Completion has one gentle lift. Quiet mode and the device's Reduce Motion preference are respected.
+- Practice screens keep the conversation cue and the example, but remove the repeated next-topic panels, save explanations, and persistent guidance boxes.
+- Delivery tips, context/source references and limitations are under **Practice help**. Provider setup is under **Voice settings**.
+- Automatic-transcription consent, provider-disclosure text, playback/transcription errors, and editing controls are retained. Feedback remains based on text, not pronunciation or intonation.
+- The 10- and 30-minute routes, internal-meeting context, transcription function, selected ElevenLabs voice, review scheduler, rewards and storage keys are unchanged.
 
 ## Verification
-43 existing Node tests passed (including meeting-context logic and mocked speech/transcription tests). All embedded JavaScript passed syntax checks. In-memory Chromium tests at 390px width checked Home motion, tap reaction, quiet mode and reduced motion, the three-exercise flow with the transcription toggle, and completion animation. The recording-state CSS was checked via its class; a real recording and provider request were not used in these browser tests. Local HTTP browser navigation was blocked by the environment. Live deployment, physical iPhone behavior and real ElevenLabs requests remain untested.
+
+- 43 existing Node checks passed. External-service responses in these tests are mocked.
+- 14 in-memory Chromium UI test groups passed, including 320, 390, 430 and 1440px layouts; rigid-motion transforms; original-image identity; quiet/reduced motion; meeting planning; typed feedback; 10-/30-minute routes; resume; and rewards.
+- The browser tests use mocked storage and microphone capability. Local HTTP navigation is blocked in this environment, so the tests load the actual HTML in memory rather than exercising a live deployment.
+- Real ElevenLabs requests, physical iPhone recording/playback, and live service-worker update behavior were not tested here.
+- Screenshots use a fictional internal meeting and a manually entered sample response.
+
+The patch contains only two changed app files. The full project is supplied separately for a fresh installation; existing installations should use the patch.

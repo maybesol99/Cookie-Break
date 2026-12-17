@@ -3,259 +3,259 @@ TAP version 13
 # Subtest: all inline application scripts parse
 ok 1 - all inline application scripts parse
   ---
-  duration_ms: 13.598747
+  duration_ms: 14.918296
   type: 'test'
   ...
 # Subtest: first use chooses site voice without erasing practice or rewards
 ok 2 - first use chooses site voice without erasing practice or rewards
   ---
-  duration_ms: 3.1106
+  duration_ms: 2.774755
   type: 'test'
   ...
 # Subtest: unconfigured service fails closed
 ok 3 - unconfigured service fails closed
   ---
-  duration_ms: 31.003542
+  duration_ms: 23.486165
   type: 'test'
   ...
 # Subtest: missing access is not allowed to spend provider credits
 ok 4 - missing access is not allowed to spend provider credits
   ---
-  duration_ms: 1.286405
+  duration_ms: 0.851569
   type: 'test'
   ...
 # Subtest: other origins are rejected
 ok 5 - other origins are rejected
   ---
-  duration_ms: 0.988006
+  duration_ms: 0.689638
   type: 'test'
   ...
 # Subtest: catalog contains default alias and revision but no provider secret or ID
 ok 6 - catalog contains default alias and revision but no provider secret or ID
   ---
-  duration_ms: 3.205283
+  duration_ms: 2.714987
   type: 'test'
   ...
 # Subtest: voice/model changes invalidate the server cache identity
 ok 7 - voice/model changes invalidate the server cache identity
   ---
-  duration_ms: 0.47248
+  duration_ms: 0.399085
   type: 'test'
   ...
 # Subtest: speech uses server voice ID and server key, returns audio
 ok 8 - speech uses server voice ID and server key, returns audio
   ---
-  duration_ms: 3.444457
+  duration_ms: 2.872251
   type: 'test'
   ...
 # Subtest: arbitrary voice ID and learner audio are not accepted
 ok 9 - arbitrary voice ID and learner audio are not accepted
   ---
-  duration_ms: 1.705851
+  duration_ms: 1.824219
   type: 'test'
   ...
 # Subtest: unknown model is rejected before provider request
 ok 10 - unknown model is rejected before provider request
   ---
-  duration_ms: 0.938869
+  duration_ms: 1.481218
   type: 'test'
   ...
 # Subtest: provider error returns an error rather than a device-voice fallback
 ok 11 - provider error returns an error rather than a device-voice fallback
   ---
-  duration_ms: 1.011548
+  duration_ms: 2.048213
   type: 'test'
   ...
 # Subtest: client refreshes configuration and changes cache key after server voice change
 ok 12 - client refreshes configuration and changes cache key after server voice change
   ---
-  duration_ms: 3.203046
+  duration_ms: 3.892151
   type: 'test'
   ...
 # Subtest: service worker excludes private and API requests
 ok 13 - service worker excludes private and API requests
   ---
-  duration_ms: 0.308886
+  duration_ms: 0.312426
   type: 'test'
   ...
 # Subtest: user-selected voice is the default without any voice variable
 ok 14 - user-selected voice is the default without any voice variable
   ---
-  duration_ms: 0.16196
+  duration_ms: 0.239557
   type: 'test'
   ...
 # Subtest: explicit server overrides still work
 ok 15 - explicit server overrides still work
   ---
-  duration_ms: 0.111959
+  duration_ms: 0.237845
   type: 'test'
   ...
 # Subtest: selected voice reaches the speech provider without a separate voice variable
 ok 16 - selected voice reaches the speech provider without a separate voice variable
   ---
-  duration_ms: 1.409516
+  duration_ms: 1.874544
   type: 'test'
   ...
 # Subtest: preselecting a voice does not bypass missing account authorization
 ok 17 - preselecting a voice does not bypass missing account authorization
   ---
-  duration_ms: 0.43247
+  duration_ms: 0.743337
   type: 'test'
   ...
 # Subtest: internal title overrides the legacy bank audience default
 ok 18 - internal title overrides the legacy bank audience default
   ---
-  duration_ms: 4.546304
+  duration_ms: 3.199098
   type: 'test'
   ...
 # Subtest: 10 and 30 minute internal sessions use the agenda and colleague dialogue
 ok 19 - 10 and 30 minute internal sessions use the agenda and colleague dialogue
   ---
-  duration_ms: 3.348394
+  duration_ms: 2.722848
   type: 'test'
   ...
 # Subtest: a plan with a nonbank audience does not default to IB language
 ok 20 - a plan with a nonbank audience does not default to IB language
   ---
-  duration_ms: 0.474248
+  duration_ms: 0.421719
   type: 'test'
   ...
 # Subtest: explicit meeting type wins over inferred type
 ok 21 - explicit meeting type wins over inferred type
   ---
-  duration_ms: 0.491123
+  duration_ms: 0.521868
   type: 'test'
   ...
 # Subtest: client, investor, and general role choices produce distinct labels
 ok 22 - client, investor, and general role choices produce distinct labels
   ---
-  duration_ms: 1.077724
+  duration_ms: 1.035894
   type: 'test'
   ...
 # Subtest: explicit valuation or capital focus works for an internal team
 ok 23 - explicit valuation or capital focus works for an internal team
   ---
-  duration_ms: 0.735209
+  duration_ms: 0.947342
   type: 'test'
   ...
 # Subtest: approved source remains unchanged and is labeled as material
 ok 24 - approved source remains unchanged and is labeled as material
   ---
-  duration_ms: 0.635512
+  duration_ms: 0.658041
   type: 'test'
   ...
 # Subtest: meeting type changes signature; old snapshots are not overwritten
 ok 25 - meeting type changes signature; old snapshots are not overwritten
   ---
-  duration_ms: 3.83808
+  duration_ms: 2.907003
   type: 'test'
   ...
 # Subtest: meeting selector and one-time rehearsal note are wired into UI
 ok 26 - meeting selector and one-time rehearsal note are wired into UI
   ---
-  duration_ms: 3.674173
+  duration_ms: 2.425085
   type: 'test'
   ...
 # Subtest: no upload without separate recording consent
 ok 27 - no upload without separate recording consent
   ---
-  duration_ms: 5.97233
+  duration_ms: 4.140201
   type: 'test'
   ...
 # Subtest: consented recording becomes editable unpolished text with a saved snapshot
 ok 28 - consented recording becomes editable unpolished text with a saved snapshot
   ---
-  duration_ms: 43.395769
+  duration_ms: 29.646098
   type: 'test'
   ...
 # Subtest: already typed text never replaced or re-submitted
 ok 29 - already typed text never replaced or re-submitted
   ---
-  duration_ms: 2.739036
+  duration_ms: 1.050566
   type: 'test'
   ...
 # Subtest: recording completion triggers automatic transcription
 ok 30 - recording completion triggers automatic transcription
   ---
-  duration_ms: 15.162603
+  duration_ms: 6.859203
   type: 'test'
   ...
 # Subtest: cancellation and retry never overwrite later recording
 ok 31 - cancellation and retry never overwrite later recording
   ---
-  duration_ms: 2.493045
+  duration_ms: 1.539534
   type: 'test'
   ...
 # Subtest: navigation while pending does not write the old transcript into next exercise
 ok 32 - navigation while pending does not write the old transcript into next exercise
   ---
-  duration_ms: 1.614835
+  duration_ms: 1.132267
   type: 'test'
   ...
 # Subtest: provider failure preserves audio and manual entry
 ok 33 - provider failure preserves audio and manual entry
   ---
-  duration_ms: 2.266991
+  duration_ms: 1.650379
   type: 'test'
   ...
 # Subtest: missing passphrase and oversized files do not make requests
 ok 34 - missing passphrase and oversized files do not make requests
   ---
-  duration_ms: 1.65233
+  duration_ms: 1.650871
   type: 'test'
   ...
 # Subtest: opt-out prevents later automatic capture uploads
 ok 35 - opt-out prevents later automatic capture uploads
   ---
-  duration_ms: 1.634228
+  duration_ms: 2.55632
   type: 'test'
   ...
 # Subtest: actual recorder and import retain current blob; UI and cache are updated
 ok 36 - actual recorder and import retain current blob; UI and cache are updated
   ---
-  duration_ms: 3.152277
+  duration_ms: 2.023757
   type: 'test'
   ...
 # Subtest: transcribes using Scribe; returns unedited wording
 ok 37 - transcribes using Scribe; returns unedited wording
   ---
-  duration_ms: 42.782416
+  duration_ms: 30.279391
   type: 'test'
   ...
 # Subtest: unconfigured, unauthorized, cross-origin, and wrong method never spend credits
 ok 38 - unconfigured, unauthorized, cross-origin, and wrong method never spend credits
   ---
-  duration_ms: 2.901913
+  duration_ms: 1.49651
   type: 'test'
   ...
 # Subtest: invalid or oversized audio is rejected before upload
 ok 39 - invalid or oversized audio is rejected before upload
   ---
-  duration_ms: 13.282337
+  duration_ms: 16.028559
   type: 'test'
   ...
 # Subtest: Safari and Chromium media formats accepted
 ok 40 - Safari and Chromium media formats accepted
   ---
-  duration_ms: 6.895166
+  duration_ms: 3.567007
   type: 'test'
   ...
 # Subtest: API permission failures show actionable advice without leaking provider messages
 ok 41 - API permission failures show actionable advice without leaking provider messages
   ---
-  duration_ms: 2.443299
+  duration_ms: 1.606845
   type: 'test'
   ...
 # Subtest: usage limit, timeout, empty and excessive transcripts are explicit errors
 ok 42 - usage limit, timeout, empty and excessive transcripts are explicit errors
   ---
-  duration_ms: 6.878358
+  duration_ms: 5.430164
   type: 'test'
   ...
 # Subtest: limits repeat transcription requests per function instance
 ok 43 - limits repeat transcription requests per function instance
   ---
-  duration_ms: 27.693511
+  duration_ms: 16.949062
   type: 'test'
   ...
 1..43
@@ -266,9 +266,19 @@ ok 43 - limits repeat transcription requests per function instance
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 233.089822
-PASS: home has gentle animation
-PASS: tap triggers reaction and heart
-PASS: quiet mode and reduced motion suppress animation
-PASS: three exercises, transcription control and next-step flow retained
-PASS: session completion animates Cookie
+# duration_ms 212.982034
+
+PASS: App loads; warped sprite data and overlay are removed
+PASS: Approved Cookie artwork is byte-identical to the previous version
+PASS: Idle motion visibly translates the intact image without scale or skew
+PASS: Repeat taps use a rigid lift and heart, then return to idle without a toast
+PASS: Quiet mode and system Reduce Motion disable all Cookie motion
+PASS: Meeting planner still saves internal audience, objective, and agenda
+PASS: Opening retains internal dialogue; primary action visible without explanatory panels
+PASS: Optional delivery help and existing ElevenLabs settings remain accessible
+PASS: Speaking uses static Cookie and preserves explicit transcription opt-in
+PASS: Microphone errors remain visible
+PASS: Three connected exercises, transcript edits, feedback, and completion rewards work
+PASS: 30-minute route and save/resume retain answers without repeated notes
+PASS: No horizontal overflow at 320, 390, 430, or 1440px; artwork proportions remain intact
+PASS: No JavaScript page errors across the tested flows
