@@ -1,3 +1,13 @@
+# Latest update: tail-only animation
+
+Cookie stays still; only his tail wags. Replace `public/index.html` and `public/sw.js` from **CookieBreak-Tail-Only.zip**. See **TAIL-UPDATE.md** for verification, update instructions and limitations. Manual expressions, transcription, ElevenLabs settings and progress storage are unchanged.
+
+---
+
+# Latest update: My expressions
+
+For an existing Cookie Break site, replace public/index.html and public/sw.js from CookieBreak-My-Expressions.zip. API keys, voice configuration, and transcription backend do not change. See MANUAL-EXPRESSIONS-UPDATE.md.
+
 # Cookie Break - automatic transcription update
 
 For the already-working ElevenLabs version of Cookie Break:

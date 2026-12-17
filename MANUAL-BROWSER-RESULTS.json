@@ -1,0 +1,18 @@
+{
+  "passed": 12,
+  "checks": [
+    "Personal collection, accessible editor, and blank-phrase validation work",
+    "Saving registers expression, makes it due, and awards no mangoes",
+    "Manual phrase enters Listen/Speak/Review, retains transcription toggle, and saves practice",
+    "Context-only edits preserve schedule and reopening restores expressions and history",
+    "Duplicate prevention opens the existing expression without another review card",
+    "Wording edits explicitly restart the review schedule",
+    "Library-only saving does not enter the active review queue",
+    "Recall hides the phrase until reveal, then schedules the next review",
+    "Literal markup stays text, and confirmed deletion removes only the chosen item",
+    "Unsaved changes require confirmation before closing",
+    "Expression collection and editor fit 320/390/430/1440-pixel layouts",
+    "No uncaught browser errors"
+  ],
+  "limits": "Chromium emulation only. No live cloud voice, microphone, physical iPhone, or Safari test."
+}

@@ -1,0 +1,72 @@
+{
+  "passed": 8,
+  "checks": [
+    "Tail visibly moves; face, eyes, paws, mango and speech bubble remain pixel-identical",
+    "Original image data unchanged; static illustration has no animation or transform",
+    "Tail rotates without scale, skew or mesh distortion at eight points in its cycle",
+    "Repeated taps wag only the tail; no head bounce or heart effect remains",
+    "Pause, saved Quiet preference, and system Reduce Motion suppress the tail layer",
+    "Pixel-lock verified at 320, 390, 430 and 1440px with no horizontal overflow",
+    "Listening/speaking illustrations stay static and transcription control is retained",
+    "No uncaught JavaScript errors"
+  ],
+  "pixelChecks": [
+    {
+      "viewport": 320,
+      "imagePixels": [
+        576,
+        348
+      ],
+      "changedBounds": [
+        0,
+        165,
+        124,
+        288
+      ],
+      "faceChangedPixels": 0
+    },
+    {
+      "viewport": 390,
+      "imagePixels": [
+        700,
+        422
+      ],
+      "changedBounds": [
+        0,
+        201,
+        150,
+        350
+      ],
+      "faceChangedPixels": 0
+    },
+    {
+      "viewport": 430,
+      "imagePixels": [
+        780,
+        470
+      ],
+      "changedBounds": [
+        0,
+        225,
+        166,
+        390
+      ],
+      "faceChangedPixels": 0
+    },
+    {
+      "viewport": 1440,
+      "imagePixels": [
+        780,
+        470
+      ],
+      "changedBounds": [
+        0,
+        225,
+        166,
+        390
+      ],
+      "faceChangedPixels": 0
+    }
+  ],
+  "limitations": "Chromium only. No real iPhone/Safari or external voice/transcription calls."
+}

@@ -39,34 +39,25 @@ with sync_playwright() as p:
  ok('Approved Cookie artwork is byte-identical to the previous version')
  art=page.locator('.comic-home-art > .approved-art')
  expect(art).to_be_visible()
- assert art.evaluate('e=>getComputedStyle(e).animationName')=='cb-cookie-idle'
- def check_rigid(times):
-  matrices=[]
-  for time in times:
-   m=art.evaluate('''(e,t)=>{const a=e.getAnimations()[0];a.pause();a.currentTime=t;const m=new DOMMatrix(getComputedStyle(e).transform);return [m.a,m.b,m.c,m.d,m.e,m.f];}''',time)
-   assert abs(math.hypot(m[0],m[1])-1)<0.00002,m
-   assert abs(math.hypot(m[2],m[3])-1)<0.00002,m
-   assert abs(m[0]*m[2]+m[1]*m[3])<0.00002,m
-   matrices.append(m)
-  return matrices
- matrices=check_rigid([0,800,1760,2400,3200,7800])
- assert any(abs(m[-1])>1 for m in matrices),matrices
- ok('Idle motion visibly translates the intact image without scale or skew')
+ assert art.evaluate('e=>getComputedStyle(e).animationName')=='none'
+ assert art.evaluate('e=>getComputedStyle(e).transform')=='none'
+ expect(page.locator('.cb-tail-overlay')).to_be_visible()
+ assert page.locator('.cb-tail-wag').evaluate('e=>getComputedStyle(e).animationName')=='cb-tail-wag'
+ ok('Illustration remains static; only the isolated tail animates')
  page.locator('.comic-home-art').click()
- assert art.evaluate('e=>getComputedStyle(e).animationName')=='cb-cookie-pat'
- check_rigid([0,150,250,500,750,1000])
- assert page.locator('.comic-home-art').evaluate("e=>getComputedStyle(e,'::after').animationName")=='cb-cookie-heart'
+ assert art.evaluate('e=>getComputedStyle(e).animationName')=='none'
+ assert page.locator('.cb-tail-wag').evaluate('e=>getComputedStyle(e).animationName')=='cb-tail-hello'
  assert page.locator('.toast-container').inner_text()==''
  page.wait_for_timeout(1250)
- assert art.evaluate('e=>getComputedStyle(e).animationName')=='cb-cookie-idle'
+ assert page.locator('.cb-tail-wag').evaluate('e=>getComputedStyle(e).animationName')=='cb-tail-wag'
  page.locator('.comic-home-art').click();assert page.locator('.cookie-patted').count()==1
- ok('Repeat taps use a rigid lift and heart, then return to idle without a toast')
+ ok('Repeat taps wag the tail without a head bounce, heart or toast')
  page.locator('[data-cookie-motion=toggle]').click()
  assert page.evaluate('PracticeDebug.getState().settings.quiet')
- assert art.evaluate('e=>getComputedStyle(e).animationName')=='none'
- page.locator('.comic-home-art').click();assert art.evaluate('e=>getComputedStyle(e).animationName')=='none'
+ expect(page.locator('.cb-tail-overlay')).not_to_be_visible()
+ page.locator('.comic-home-art').click();expect(page.locator('.cb-tail-overlay')).not_to_be_visible()
  page.locator('[data-cookie-motion=toggle]').click()
- page.emulate_media(reduced_motion='reduce');assert art.evaluate('e=>getComputedStyle(e).animationName')=='none'
+ page.emulate_media(reduced_motion='reduce');expect(page.locator('.cb-tail-overlay')).not_to_be_visible()
  page.emulate_media(reduced_motion='no-preference')
  ok('Quiet mode and system Reduce Motion disable all Cookie motion')
  # Use the actual meeting planner UI; sample-only internal context.

@@ -1,8 +1,86 @@
 {
-  "release": "clean-motion-20261217-v3",
-  "node_checks_passed": 43,
-  "browser_groups_passed": 14,
-  "live_services_tested": false,
-  "physical_iphone_tested": false,
-  "browser_environment": "In-memory Chromium with mocked storage and microphone capability"
+  "release": "tail-only-v1",
+  "basis": "CookieBreak-My-Expressions-Full.zip",
+  "codeTests": {
+    "passed": 55,
+    "failed": 0
+  },
+  "browserGroups": {
+    "tail": 8,
+    "practiceAndInterface": 14,
+    "manualExpressions": 12
+  },
+  "providerFilesUnchanged": [
+    "netlify/functions/_shared/voice-config.mjs",
+    "netlify/functions/speech.mjs",
+    "netlify/functions/transcribe.mjs",
+    "netlify/functions/transcript-review.mjs",
+    "netlify/functions/voices.mjs"
+  ],
+  "tailPixelChecks": [
+    {
+      "viewport": 320,
+      "imagePixels": [
+        576,
+        348
+      ],
+      "changedBounds": [
+        0,
+        165,
+        124,
+        288
+      ],
+      "faceChangedPixels": 0
+    },
+    {
+      "viewport": 390,
+      "imagePixels": [
+        700,
+        422
+      ],
+      "changedBounds": [
+        0,
+        201,
+        150,
+        350
+      ],
+      "faceChangedPixels": 0
+    },
+    {
+      "viewport": 430,
+      "imagePixels": [
+        780,
+        470
+      ],
+      "changedBounds": [
+        0,
+        225,
+        166,
+        390
+      ],
+      "faceChangedPixels": 0
+    },
+    {
+      "viewport": 1440,
+      "imagePixels": [
+        780,
+        470
+      ],
+      "changedBounds": [
+        0,
+        225,
+        166,
+        390
+      ],
+      "faceChangedPixels": 0
+    }
+  ],
+  "notTested": [
+    "Physical iPhone",
+    "Safari",
+    "Real ElevenLabs audio/transcription requests"
+  ],
+  "blocked": [
+    "Real localhost storage test: navigation blocked by environment; not counted as passed"
+  ]
 }

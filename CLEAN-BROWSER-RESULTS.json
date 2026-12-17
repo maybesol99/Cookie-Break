@@ -3,8 +3,8 @@
   "passed": [
     "App loads; warped sprite data and overlay are removed",
     "Approved Cookie artwork is byte-identical to the previous version",
-    "Idle motion visibly translates the intact image without scale or skew",
-    "Repeat taps use a rigid lift and heart, then return to idle without a toast",
+    "Illustration remains static; only the isolated tail animates",
+    "Repeat taps wag the tail without a head bounce, heart or toast",
     "Quiet mode and system Reduce Motion disable all Cookie motion",
     "Meeting planner still saves internal audience, objective, and agenda",
     "Opening retains internal dialogue; primary action visible without explanatory panels",

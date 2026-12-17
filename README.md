@@ -1,3 +1,13 @@
+# Latest update: tail-only animation
+
+Cookie stays still; only his tail wags. Replace `public/index.html` and `public/sw.js` from **CookieBreak-Tail-Only.zip**. See **TAIL-UPDATE.md** for verification, update instructions and limitations. Manual expressions, transcription, ElevenLabs settings and progress storage are unchanged.
+
+---
+
+# Personal expressions update
+
+See **MANUAL-EXPRESSIONS-UPDATE.md** for the new library/editor, installation, and testing limits.
+
 # Latest release: clean interface and safe motion
 
 See `CLEAN-UPDATE.md` for this update and current testing limits. Existing deployments only need the two files in `CookieBreak-Clean.zip`. The voice and transcription backend is unchanged.

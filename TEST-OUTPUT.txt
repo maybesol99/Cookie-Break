@@ -1,277 +1,349 @@
 TAP version 13
-# Parsed inline scripts: 10
+# Parsed inline scripts: 11
 # Subtest: all inline application scripts parse
 ok 1 - all inline application scripts parse
   ---
-  duration_ms: 14.918296
+  duration_ms: 11.853046
   type: 'test'
   ...
 # Subtest: first use chooses site voice without erasing practice or rewards
 ok 2 - first use chooses site voice without erasing practice or rewards
   ---
-  duration_ms: 2.774755
+  duration_ms: 2.585175
   type: 'test'
   ...
 # Subtest: unconfigured service fails closed
 ok 3 - unconfigured service fails closed
   ---
-  duration_ms: 23.486165
+  duration_ms: 22.344169
   type: 'test'
   ...
 # Subtest: missing access is not allowed to spend provider credits
 ok 4 - missing access is not allowed to spend provider credits
   ---
-  duration_ms: 0.851569
+  duration_ms: 0.831783
   type: 'test'
   ...
 # Subtest: other origins are rejected
 ok 5 - other origins are rejected
   ---
-  duration_ms: 0.689638
+  duration_ms: 0.713194
   type: 'test'
   ...
 # Subtest: catalog contains default alias and revision but no provider secret or ID
 ok 6 - catalog contains default alias and revision but no provider secret or ID
   ---
-  duration_ms: 2.714987
+  duration_ms: 2.882603
   type: 'test'
   ...
 # Subtest: voice/model changes invalidate the server cache identity
 ok 7 - voice/model changes invalidate the server cache identity
   ---
-  duration_ms: 0.399085
+  duration_ms: 0.428094
   type: 'test'
   ...
 # Subtest: speech uses server voice ID and server key, returns audio
 ok 8 - speech uses server voice ID and server key, returns audio
   ---
-  duration_ms: 2.872251
+  duration_ms: 2.911697
   type: 'test'
   ...
 # Subtest: arbitrary voice ID and learner audio are not accepted
 ok 9 - arbitrary voice ID and learner audio are not accepted
   ---
-  duration_ms: 1.824219
+  duration_ms: 1.379118
   type: 'test'
   ...
 # Subtest: unknown model is rejected before provider request
 ok 10 - unknown model is rejected before provider request
   ---
-  duration_ms: 1.481218
+  duration_ms: 0.921598
   type: 'test'
   ...
 # Subtest: provider error returns an error rather than a device-voice fallback
 ok 11 - provider error returns an error rather than a device-voice fallback
   ---
-  duration_ms: 2.048213
+  duration_ms: 1.157794
   type: 'test'
   ...
 # Subtest: client refreshes configuration and changes cache key after server voice change
 ok 12 - client refreshes configuration and changes cache key after server voice change
   ---
-  duration_ms: 3.892151
+  duration_ms: 2.446426
   type: 'test'
   ...
 # Subtest: service worker excludes private and API requests
 ok 13 - service worker excludes private and API requests
   ---
-  duration_ms: 0.312426
+  duration_ms: 0.253943
   type: 'test'
   ...
 # Subtest: user-selected voice is the default without any voice variable
 ok 14 - user-selected voice is the default without any voice variable
   ---
-  duration_ms: 0.239557
+  duration_ms: 0.188274
   type: 'test'
   ...
 # Subtest: explicit server overrides still work
 ok 15 - explicit server overrides still work
   ---
-  duration_ms: 0.237845
+  duration_ms: 0.212671
   type: 'test'
   ...
 # Subtest: selected voice reaches the speech provider without a separate voice variable
 ok 16 - selected voice reaches the speech provider without a separate voice variable
   ---
-  duration_ms: 1.874544
+  duration_ms: 1.431026
   type: 'test'
   ...
 # Subtest: preselecting a voice does not bypass missing account authorization
 ok 17 - preselecting a voice does not bypass missing account authorization
   ---
-  duration_ms: 0.743337
+  duration_ms: 0.559303
+  type: 'test'
+  ...
+# Subtest: older state loads with empty personal library and intact default reviews
+ok 18 - older state loads with empty personal library and intact default reviews
+  ---
+  duration_ms: 6.387402
+  type: 'test'
+  ...
+# Subtest: saving adds a due review without modifying source state or awarding mangoes
+ok 19 - saving adds a due review without modifying source state or awarding mangoes
+  ---
+  duration_ms: 2.679667
+  type: 'test'
+  ...
+# Subtest: library-only entry has no review, and can be added to reviews later
+ok 20 - library-only entry has no review, and can be added to reviews later
+  ---
+  duration_ms: 2.509109
+  type: 'test'
+  ...
+# Subtest: edits to context and notes preserve schedule; wording changes reset due level only
+ok 21 - edits to context and notes preserve schedule; wording changes reset due level only
+  ---
+  duration_ms: 1.880242
+  type: 'test'
+  ...
+# Subtest: case, punctuation and whitespace duplicates are rejected for manual and built-in phrases
+ok 22 - case, punctuation and whitespace duplicates are rejected for manual and built-in phrases
+  ---
+  duration_ms: 2.068927
+  type: 'test'
+  ...
+# Subtest: validation rejects blank, oversized, malformed and duplicate ID content
+ok 23 - validation rejects blank, oversized, malformed and duplicate ID content
+  ---
+  duration_ms: 1.450735
+  type: 'test'
+  ...
+# Subtest: Unicode, punctuation, and literal HTML are saved unchanged as text
+ok 24 - Unicode, punctuation, and literal HTML are saved unchanged as text
+  ---
+  duration_ms: 1.982396
+  type: 'test'
+  ...
+# Subtest: source installation and backup validation preserve manual content and review records
+ok 25 - source installation and backup validation preserve manual content and review records
+  ---
+  duration_ms: 3.670078
+  type: 'test'
+  ...
+# Subtest: reset removes personal entries from registered content
+ok 26 - reset removes personal entries from registered content
+  ---
+  duration_ms: 1.731639
+  type: 'test'
+  ...
+# Subtest: delete clears reviews and paused references but preserves session history and rewards
+ok 27 - delete clears reviews and paused references but preserves session history and rewards
+  ---
+  duration_ms: 3.505681
+  type: 'test'
+  ...
+# Subtest: recall uses context without revealing expression and ratings apply
+ok 28 - recall uses context without revealing expression and ratings apply
+  ---
+  duration_ms: 1.837959
+  type: 'test'
+  ...
+# Subtest: personal feedback does not invent banker goals or hypothetical-commitment rules
+ok 29 - personal feedback does not invent banker goals or hypothetical-commitment rules
+  ---
+  duration_ms: 1.893362
   type: 'test'
   ...
 # Subtest: internal title overrides the legacy bank audience default
-ok 18 - internal title overrides the legacy bank audience default
+ok 30 - internal title overrides the legacy bank audience default
   ---
-  duration_ms: 3.199098
+  duration_ms: 2.058261
   type: 'test'
   ...
 # Subtest: 10 and 30 minute internal sessions use the agenda and colleague dialogue
-ok 19 - 10 and 30 minute internal sessions use the agenda and colleague dialogue
+ok 31 - 10 and 30 minute internal sessions use the agenda and colleague dialogue
   ---
-  duration_ms: 2.722848
+  duration_ms: 1.97813
   type: 'test'
   ...
 # Subtest: a plan with a nonbank audience does not default to IB language
-ok 20 - a plan with a nonbank audience does not default to IB language
+ok 32 - a plan with a nonbank audience does not default to IB language
   ---
-  duration_ms: 0.421719
+  duration_ms: 0.328545
   type: 'test'
   ...
 # Subtest: explicit meeting type wins over inferred type
-ok 21 - explicit meeting type wins over inferred type
+ok 33 - explicit meeting type wins over inferred type
   ---
-  duration_ms: 0.521868
+  duration_ms: 0.528426
   type: 'test'
   ...
 # Subtest: client, investor, and general role choices produce distinct labels
-ok 22 - client, investor, and general role choices produce distinct labels
+ok 34 - client, investor, and general role choices produce distinct labels
   ---
-  duration_ms: 1.035894
+  duration_ms: 1.015219
   type: 'test'
   ...
 # Subtest: explicit valuation or capital focus works for an internal team
-ok 23 - explicit valuation or capital focus works for an internal team
+ok 35 - explicit valuation or capital focus works for an internal team
   ---
-  duration_ms: 0.947342
+  duration_ms: 0.732544
   type: 'test'
   ...
 # Subtest: approved source remains unchanged and is labeled as material
-ok 24 - approved source remains unchanged and is labeled as material
+ok 36 - approved source remains unchanged and is labeled as material
   ---
-  duration_ms: 0.658041
+  duration_ms: 0.42476
   type: 'test'
   ...
 # Subtest: meeting type changes signature; old snapshots are not overwritten
-ok 25 - meeting type changes signature; old snapshots are not overwritten
+ok 37 - meeting type changes signature; old snapshots are not overwritten
   ---
-  duration_ms: 2.907003
+  duration_ms: 2.78778
   type: 'test'
   ...
 # Subtest: meeting selector and one-time rehearsal note are wired into UI
-ok 26 - meeting selector and one-time rehearsal note are wired into UI
+ok 38 - meeting selector and one-time rehearsal note are wired into UI
   ---
-  duration_ms: 2.425085
+  duration_ms: 2.032381
   type: 'test'
   ...
 # Subtest: no upload without separate recording consent
-ok 27 - no upload without separate recording consent
+ok 39 - no upload without separate recording consent
   ---
-  duration_ms: 4.140201
+  duration_ms: 3.854126
   type: 'test'
   ...
 # Subtest: consented recording becomes editable unpolished text with a saved snapshot
-ok 28 - consented recording becomes editable unpolished text with a saved snapshot
+ok 40 - consented recording becomes editable unpolished text with a saved snapshot
   ---
-  duration_ms: 29.646098
+  duration_ms: 26.051384
   type: 'test'
   ...
 # Subtest: already typed text never replaced or re-submitted
-ok 29 - already typed text never replaced or re-submitted
+ok 41 - already typed text never replaced or re-submitted
   ---
-  duration_ms: 1.050566
+  duration_ms: 1.127789
   type: 'test'
   ...
 # Subtest: recording completion triggers automatic transcription
-ok 30 - recording completion triggers automatic transcription
+ok 42 - recording completion triggers automatic transcription
   ---
-  duration_ms: 6.859203
+  duration_ms: 7.741031
   type: 'test'
   ...
 # Subtest: cancellation and retry never overwrite later recording
-ok 31 - cancellation and retry never overwrite later recording
+ok 43 - cancellation and retry never overwrite later recording
   ---
-  duration_ms: 1.539534
+  duration_ms: 1.718849
   type: 'test'
   ...
 # Subtest: navigation while pending does not write the old transcript into next exercise
-ok 32 - navigation while pending does not write the old transcript into next exercise
+ok 44 - navigation while pending does not write the old transcript into next exercise
   ---
-  duration_ms: 1.132267
+  duration_ms: 1.123002
   type: 'test'
   ...
 # Subtest: provider failure preserves audio and manual entry
-ok 33 - provider failure preserves audio and manual entry
+ok 45 - provider failure preserves audio and manual entry
   ---
-  duration_ms: 1.650379
+  duration_ms: 1.645639
   type: 'test'
   ...
 # Subtest: missing passphrase and oversized files do not make requests
-ok 34 - missing passphrase and oversized files do not make requests
+ok 46 - missing passphrase and oversized files do not make requests
   ---
-  duration_ms: 1.650871
+  duration_ms: 0.963241
   type: 'test'
   ...
 # Subtest: opt-out prevents later automatic capture uploads
-ok 35 - opt-out prevents later automatic capture uploads
+ok 47 - opt-out prevents later automatic capture uploads
   ---
-  duration_ms: 2.55632
+  duration_ms: 1.132957
   type: 'test'
   ...
 # Subtest: actual recorder and import retain current blob; UI and cache are updated
-ok 36 - actual recorder and import retain current blob; UI and cache are updated
+ok 48 - actual recorder and import retain current blob; UI and cache are updated
   ---
-  duration_ms: 2.023757
+  duration_ms: 1.794313
   type: 'test'
   ...
 # Subtest: transcribes using Scribe; returns unedited wording
-ok 37 - transcribes using Scribe; returns unedited wording
+ok 49 - transcribes using Scribe; returns unedited wording
   ---
-  duration_ms: 30.279391
+  duration_ms: 24.474869
   type: 'test'
   ...
 # Subtest: unconfigured, unauthorized, cross-origin, and wrong method never spend credits
-ok 38 - unconfigured, unauthorized, cross-origin, and wrong method never spend credits
+ok 50 - unconfigured, unauthorized, cross-origin, and wrong method never spend credits
   ---
-  duration_ms: 1.49651
+  duration_ms: 1.416203
   type: 'test'
   ...
 # Subtest: invalid or oversized audio is rejected before upload
-ok 39 - invalid or oversized audio is rejected before upload
+ok 51 - invalid or oversized audio is rejected before upload
   ---
-  duration_ms: 16.028559
+  duration_ms: 5.393955
   type: 'test'
   ...
 # Subtest: Safari and Chromium media formats accepted
-ok 40 - Safari and Chromium media formats accepted
+ok 52 - Safari and Chromium media formats accepted
   ---
-  duration_ms: 3.567007
+  duration_ms: 3.159079
   type: 'test'
   ...
 # Subtest: API permission failures show actionable advice without leaking provider messages
-ok 41 - API permission failures show actionable advice without leaking provider messages
+ok 53 - API permission failures show actionable advice without leaking provider messages
   ---
-  duration_ms: 1.606845
+  duration_ms: 1.040708
   type: 'test'
   ...
 # Subtest: usage limit, timeout, empty and excessive transcripts are explicit errors
-ok 42 - usage limit, timeout, empty and excessive transcripts are explicit errors
+ok 54 - usage limit, timeout, empty and excessive transcripts are explicit errors
   ---
-  duration_ms: 5.430164
+  duration_ms: 3.39223
   type: 'test'
   ...
 # Subtest: limits repeat transcription requests per function instance
-ok 43 - limits repeat transcription requests per function instance
+ok 55 - limits repeat transcription requests per function instance
   ---
-  duration_ms: 16.949062
+  duration_ms: 9.734385
   type: 'test'
   ...
-1..43
-# tests 43
+1..55
+# tests 55
 # suites 0
-# pass 43
+# pass 55
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 212.982034
+# duration_ms 146.371975
 
 PASS: App loads; warped sprite data and overlay are removed
 PASS: Approved Cookie artwork is byte-identical to the previous version
-PASS: Idle motion visibly translates the intact image without scale or skew
-PASS: Repeat taps use a rigid lift and heart, then return to idle without a toast
+PASS: Illustration remains static; only the isolated tail animates
+PASS: Repeat taps wag the tail without a head bounce, heart or toast
 PASS: Quiet mode and system Reduce Motion disable all Cookie motion
 PASS: Meeting planner still saves internal audience, objective, and agenda
 PASS: Opening retains internal dialogue; primary action visible without explanatory panels
@@ -282,3 +354,91 @@ PASS: Three connected exercises, transcript edits, feedback, and completion rewa
 PASS: 30-minute route and save/resume retain answers without repeated notes
 PASS: No horizontal overflow at 320, 390, 430, or 1440px; artwork proportions remain intact
 PASS: No JavaScript page errors across the tested flows
+
+PASS: Personal collection, accessible editor, and blank-phrase validation work
+PASS: Saving registers expression, makes it due, and awards no mangoes
+PASS: Manual phrase enters Listen/Speak/Review, retains transcription toggle, and saves practice
+PASS: Context-only edits preserve schedule and reopening restores expressions and history
+PASS: Duplicate prevention opens the existing expression without another review card
+PASS: Wording edits explicitly restart the review schedule
+PASS: Library-only saving does not enter the active review queue
+PASS: Recall hides the phrase until reveal, then schedules the next review
+PASS: Literal markup stays text, and confirmed deletion removes only the chosen item
+PASS: Unsaved changes require confirmation before closing
+PASS: Expression collection and editor fit 320/390/430/1440-pixel layouts
+PASS: No uncaught browser errors
+
+{
+  "passed": 8,
+  "checks": [
+    "Tail visibly moves; face, eyes, paws, mango and speech bubble remain pixel-identical",
+    "Original image data unchanged; static illustration has no animation or transform",
+    "Tail rotates without scale, skew or mesh distortion at eight points in its cycle",
+    "Repeated taps wag only the tail; no head bounce or heart effect remains",
+    "Pause, saved Quiet preference, and system Reduce Motion suppress the tail layer",
+    "Pixel-lock verified at 320, 390, 430 and 1440px with no horizontal overflow",
+    "Listening/speaking illustrations stay static and transcription control is retained",
+    "No uncaught JavaScript errors"
+  ],
+  "pixelChecks": [
+    {
+      "viewport": 320,
+      "imagePixels": [
+        576,
+        348
+      ],
+      "changedBounds": [
+        0,
+        165,
+        124,
+        288
+      ],
+      "faceChangedPixels": 0
+    },
+    {
+      "viewport": 390,
+      "imagePixels": [
+        700,
+        422
+      ],
+      "changedBounds": [
+        0,
+        201,
+        150,
+        350
+      ],
+      "faceChangedPixels": 0
+    },
+    {
+      "viewport": 430,
+      "imagePixels": [
+        780,
+        470
+      ],
+      "changedBounds": [
+        0,
+        225,
+        166,
+        390
+      ],
+      "faceChangedPixels": 0
+    },
+    {
+      "viewport": 1440,
+      "imagePixels": [
+        780,
+        470
+      ],
+      "changedBounds": [
+        0,
+        225,
+        166,
+        390
+      ],
+      "faceChangedPixels": 0
+    }
+  ],
+  "limitations": "Chromium only. No real iPhone/Safari or external voice/transcription calls."
+}
+
+Localhost storage test: blocked (ERR_BLOCKED_BY_ADMINISTRATOR); not counted as passed.
