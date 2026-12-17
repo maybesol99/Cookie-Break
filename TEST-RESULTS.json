@@ -1,13 +1,12 @@
 {
-  "revision": "Selected voice default",
-  "voice_id": "nia4v8gpciXL8QXq9Q3K",
-  "command": "node --test tests/integration.test.mjs",
-  "tests": 17,
-  "passed": 17,
+  "revision": "animated Cookie, based on meeting context and automatic transcription",
+  "node_tests": 43,
+  "passed": 43,
   "failed": 0,
+  "browser_in_memory_checks": 5,
+  "browser_http_navigation": "blocked by environment",
+  "client_logic": "in-memory Chromium with mocked storage and text responses; recording CSS state checked by class",
   "provider_responses": "mocked",
-  "real_audio_generated": false,
   "deployed": false,
-  "voice_access_verified": false,
   "physical_iphone_tested": false
 }

@@ -1,36 +1,19 @@
-# Your Cookie Break voice is selected
+# Cookie Break - automatic transcription update
 
-Voice ID: `nia4v8gpciXL8QXq9Q3K`
+For the already-working ElevenLabs version of Cookie Break:
 
-This selects the voice; it does not supply an ElevenLabs account or API key.
-No voice pack or iPhone voice installation is required for this server version.
+1. Export a backup of practice progress from Cookie Break Settings.
+2. In ElevenLabs, go to API Keys, edit your existing Cookie Break key, and enable Speech to Text access as well as Text to Speech. Keep existing credit restrictions. If you must replace the key, update ELEVENLABS_API_KEY in Netlify and redeploy. Do not commit credentials to GitHub.
+3. In your existing private GitHub repository, replace public/index.html and public/sw.js and add netlify/functions/transcribe.mjs. The separate update ZIP contains exactly these three files at their correct paths. Extract first and upload the contents, retaining directory structure. Commit to the branch Netlify deploys. For a fresh repository, the full project ZIP has all files.
+4. In Netlify, wait for the deployment triggered by the commit, or trigger a new deployment. Confirm the new deploy is Published and the Functions list includes transcribe, speech and voices. No new environment variables are needed. Keep COOKIE_VOICE_ACCESS, ELEVENLABS_API_KEY and any existing voice/model overrides unchanged unless you changed the API key.
+5. Reload your published site on phone or PC. If the old screen persists, finish any practice and close/reopen all Cookie Break tabs and Home Screen windows to allow the service worker to update. Do not clear local website data merely to update.
+6. In the Speak step, enable Automatically transcribe my recordings; alternatively choose Transcribe my recording on Review and confirm audio-sharing consent. The consent applies to the current browser session and can be turned off. The same app passphrase protects the endpoint.
+7. Record and stop. ElevenLabs Scribe v2 fills in the editable transcript. Check the transcript (especially technical terms and names) and select Check wording. Then retry or continue. Audio processing is separate from example voice playback. It preserves fillers/false starts where recognized, rather than intentionally polishing the transcript. Local wording feedback remains rule-based; it is not intonation or pronunciation assessment.
 
-## Already using the previous server-enabled package?
+The app uses the existing provider API key on the server only. Audio is sent to ElevenLabs only when you opt in, may be retained under the provider's terms, and counts toward provider usage. Only send practice content that you are authorized to share. The app does not archive your audio; the approved/edited text may be saved locally as practice progress. The upload cap for transcription is 4 MB; keep recordings short. Manual entry and local audio playback still work if transcription fails. If a request is canceled, a provider charge may already have occurred. Per-instance rate limits are not global quotas.
 
-Set `ELEVENLABS_VOICE_ID` to the ID above in your server environment settings.
-If `COOKIE_VOICES_JSON` is set, it takes priority: remove it or update its voice.
-Redeploy and reopen the app. Existing credentials and the app passphrase can
-remain unchanged. No need to replace the interface just to change a voice.
+This package has not been deployed or tested with real ElevenLabs credentials. 34 automated code and mocked integration checks passed. The environment blocked browser navigation, so no live browser or physical iPhone verification was possible.
 
-## Have not connected ElevenLabs yet?
-
-This package contains the app and server functions with the ID preselected.
-Deploy the project using the Git/function workflow in README.md, not just its
-HTML. Configure these two private server variables:
-
-- `ELEVENLABS_API_KEY`: a key from your own ElevenLabs account with Text to
-  Speech access. Never put this in HTML, chat, or a public repository.
-- `COOKIE_VOICE_ACCESS`: a separate random app passphrase of at least 16
-  characters (32 recommended), protecting the speech endpoint.
-
-The voice ID and model have defaults in code, so they are not additional
-required settings. Model availability and voice access must be checked with
-your account. The optional model override is explained in README.md.
-
-Open the hosted app, start a lesson, and choose ElevenLabs - site default.
-Enter the app passphrase (NOT the provider API key) and consent to sending
-the phrase for generation. The requested text goes to ElevenLabs; generation
-uses your account allowance. Your recordings are not sent by this endpoint.
-
-The selected ID is configured, not activated or auditioned. Tests use mocked
-responses. No credentials, real audio, hosting, or account access are included.
+Provider docs:
+https://elevenlabs.io/docs/api-reference/speech-to-text/convert
+https://elevenlabs.io/docs/help-center/technical/how-do-i-authorize-myself-using-an-api-key

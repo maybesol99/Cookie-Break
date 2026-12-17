@@ -2,7 +2,7 @@
 'use strict';
 const ROOT=new URL('./',self.location.href);
 const PREFIX='cookie-shell-'+ROOT.pathname.replace(/[^a-z0-9]/gi,'_')+'-';
-const CACHE=PREFIX+'el-3f79208674cd';
+const CACHE=PREFIX+'el-motion-20261217-v1';
 const FILES=['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const SHELL=new Set(FILES.map(f=>new URL(f,ROOT).href));
 const INDEX=new URL('index.html',ROOT).href;

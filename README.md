@@ -1,3 +1,27 @@
+# Cookie Break - automatic transcription update
+
+For the already-working ElevenLabs version of Cookie Break:
+
+1. Export a backup of practice progress from Cookie Break Settings.
+2. In ElevenLabs, go to API Keys, edit your existing Cookie Break key, and enable Speech to Text access as well as Text to Speech. Keep existing credit restrictions. If you must replace the key, update ELEVENLABS_API_KEY in Netlify and redeploy. Do not commit credentials to GitHub.
+3. In your existing private GitHub repository, replace public/index.html and public/sw.js and add netlify/functions/transcribe.mjs. The separate update ZIP contains exactly these three files at their correct paths. Extract first and upload the contents, retaining directory structure. Commit to the branch Netlify deploys. For a fresh repository, the full project ZIP has all files.
+4. In Netlify, wait for the deployment triggered by the commit, or trigger a new deployment. Confirm the new deploy is Published and the Functions list includes transcribe, speech and voices. No new environment variables are needed. Keep COOKIE_VOICE_ACCESS, ELEVENLABS_API_KEY and any existing voice/model overrides unchanged unless you changed the API key.
+5. Reload your published site on phone or PC. If the old screen persists, finish any practice and close/reopen all Cookie Break tabs and Home Screen windows to allow the service worker to update. Do not clear local website data merely to update.
+6. In the Speak step, enable Automatically transcribe my recordings; alternatively choose Transcribe my recording on Review and confirm audio-sharing consent. The consent applies to the current browser session and can be turned off. The same app passphrase protects the endpoint.
+7. Record and stop. ElevenLabs Scribe v2 fills in the editable transcript. Check the transcript (especially technical terms and names) and select Check wording. Then retry or continue. Audio processing is separate from example voice playback. It preserves fillers/false starts where recognized, rather than intentionally polishing the transcript. Local wording feedback remains rule-based; it is not intonation or pronunciation assessment.
+
+The app uses the existing provider API key on the server only. Audio is sent to ElevenLabs only when you opt in, may be retained under the provider's terms, and counts toward provider usage. Only send practice content that you are authorized to share. The app does not archive your audio; the approved/edited text may be saved locally as practice progress. The upload cap for transcription is 4 MB; keep recordings short. Manual entry and local audio playback still work if transcription fails. If a request is canceled, a provider charge may already have occurred. Per-instance rate limits are not global quotas.
+
+This package has not been deployed or tested with real ElevenLabs credentials. 34 automated code and mocked integration checks passed. The environment blocked browser navigation, so no live browser or physical iPhone verification was possible.
+
+Provider docs:
+https://elevenlabs.io/docs/api-reference/speech-to-text/convert
+https://elevenlabs.io/docs/help-center/technical/how-do-i-authorize-myself-using-an-api-key
+
+---
+
+# Original voice setup reference
+
 # Cookie Break: your selected ElevenLabs voice
 
 The default voice ID is already configured as `nia4v8gpciXL8QXq9Q3K`.
@@ -30,7 +54,7 @@ You have selected voice `nia4v8gpciXL8QXq9Q3K`. You do not need to choose it
 again or install a voice pack. The ID identifies the speaker, but it does not
 grant API access. We have not verified this voice's availability, name, model
 compatibility, or sound quality. Check that your account can access this voice. Voice Library voices currently require a paid tier for API use.
-Create an API key for this app with Text to Speech permission and a credit limit.
+Create an API key for this app with Text to Speech and Speech to Text permissions and a credit limit.
 Do not share the key in chat or commit it to Git. Creating the key does not deploy
 or activate this app.
 
@@ -119,7 +143,7 @@ Only the requested phrase and configured voice/delivery options are sent for
 speech generation. This speech endpoint does not accept learner audio, complete
 meeting files, or arbitrary provider voice IDs. That is not a promise of zero
 provider retention. Do not transmit confidential text without authorization.
-No transcript or speech text is logged by these functions.
+No transcript or speech text is intentionally logged by these functions. The new transcribe function separately accepts authorized practice audio and sends it to ElevenLabs under the provider's terms.
 A private repository does NOT make your hosted site private. Secure site access.
 The shared passphrase is for a small private prototype, not a multi-user product.
 The in-memory rate limiter is per server instance, not a global spending cap.
@@ -129,7 +153,7 @@ quotas before a public rollout. Hosting and speech may have charges.
 ## Local code checks
 
 Node.js 22+:
-    node --test tests/integration.test.mjs
+    node --test tests/*.test.mjs
 
 Tests use mocked provider responses. They do not prove voice quality, provider
 account eligibility, a live Netlify deployment, or physical iPhone playback.
@@ -142,3 +166,6 @@ that server overrides still work, and that the speech request uses this ID with
 a server-only API credential. Provider responses are mocked. No real speech was
 generated and nothing was deployed. Original account/setup instructions are
 included for convenience; a static HTML upload does not deploy these functions.
+
+## Animated mascot update
+See [MOTION-UPDATE.md](MOTION-UPDATE.md) for the cumulative patch, animation details and validation limits.
