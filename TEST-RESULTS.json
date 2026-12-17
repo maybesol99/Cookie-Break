@@ -1,0 +1,13 @@
+{
+  "revision": "Selected voice default",
+  "voice_id": "nia4v8gpciXL8QXq9Q3K",
+  "command": "node --test tests/integration.test.mjs",
+  "tests": 17,
+  "passed": 17,
+  "failed": 0,
+  "provider_responses": "mocked",
+  "real_audio_generated": false,
+  "deployed": false,
+  "voice_access_verified": false,
+  "physical_iphone_tested": false
+}

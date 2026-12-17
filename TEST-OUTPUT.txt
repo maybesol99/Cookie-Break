@@ -1,0 +1,113 @@
+TAP version 13
+# Parsed inline scripts: 10
+# Subtest: all inline application scripts parse
+ok 1 - all inline application scripts parse
+  ---
+  duration_ms: 35.346018
+  type: 'test'
+  ...
+# Subtest: first use chooses site voice without erasing practice or rewards
+ok 2 - first use chooses site voice without erasing practice or rewards
+  ---
+  duration_ms: 10.02507
+  type: 'test'
+  ...
+# Subtest: unconfigured service fails closed
+ok 3 - unconfigured service fails closed
+  ---
+  duration_ms: 63.069859
+  type: 'test'
+  ...
+# Subtest: missing access is not allowed to spend provider credits
+ok 4 - missing access is not allowed to spend provider credits
+  ---
+  duration_ms: 0.997617
+  type: 'test'
+  ...
+# Subtest: other origins are rejected
+ok 5 - other origins are rejected
+  ---
+  duration_ms: 2.510898
+  type: 'test'
+  ...
+# Subtest: catalog contains default alias and revision but no provider secret or ID
+ok 6 - catalog contains default alias and revision but no provider secret or ID
+  ---
+  duration_ms: 7.998393
+  type: 'test'
+  ...
+# Subtest: voice/model changes invalidate the server cache identity
+ok 7 - voice/model changes invalidate the server cache identity
+  ---
+  duration_ms: 0.91317
+  type: 'test'
+  ...
+# Subtest: speech uses server voice ID and server key, returns audio
+ok 8 - speech uses server voice ID and server key, returns audio
+  ---
+  duration_ms: 8.233313
+  type: 'test'
+  ...
+# Subtest: arbitrary voice ID and learner audio are not accepted
+ok 9 - arbitrary voice ID and learner audio are not accepted
+  ---
+  duration_ms: 6.243331
+  type: 'test'
+  ...
+# Subtest: unknown model is rejected before provider request
+ok 10 - unknown model is rejected before provider request
+  ---
+  duration_ms: 6.774607
+  type: 'test'
+  ...
+# Subtest: provider error returns an error rather than a device-voice fallback
+ok 11 - provider error returns an error rather than a device-voice fallback
+  ---
+  duration_ms: 3.334247
+  type: 'test'
+  ...
+# Subtest: client refreshes configuration and changes cache key after server voice change
+ok 12 - client refreshes configuration and changes cache key after server voice change
+  ---
+  duration_ms: 7.689645
+  type: 'test'
+  ...
+# Subtest: service worker excludes private and API requests
+ok 13 - service worker excludes private and API requests
+  ---
+  duration_ms: 1.762718
+  type: 'test'
+  ...
+# Subtest: user-selected voice is the default without any voice variable
+ok 14 - user-selected voice is the default without any voice variable
+  ---
+  duration_ms: 0.244422
+  type: 'test'
+  ...
+# Subtest: explicit server overrides still work
+ok 15 - explicit server overrides still work
+  ---
+  duration_ms: 0.168085
+  type: 'test'
+  ...
+# Subtest: selected voice reaches the speech provider without a separate voice variable
+ok 16 - selected voice reaches the speech provider without a separate voice variable
+  ---
+  duration_ms: 3.765794
+  type: 'test'
+  ...
+# Subtest: preselecting a voice does not bypass missing account authorization
+ok 17 - preselecting a voice does not bypass missing account authorization
+  ---
+  duration_ms: 0.604804
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 432.897717
