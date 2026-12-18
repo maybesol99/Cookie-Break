@@ -1,0 +1,8 @@
+PASS: Tail visibly moves; face, eyes, paws, mango and speech bubble remain pixel-identical
+PASS: Original image data unchanged; static illustration has no animation or transform
+PASS: Tail rotates without scale, skew or mesh distortion at eight points in its cycle
+PASS: Repeated taps wag only the tail; no head bounce or heart effect remains
+PASS: Pause, saved Quiet preference, and system Reduce Motion suppress the tail layer
+PASS: Pixel-lock verified at 320, 390, 430 and 1440px with no horizontal overflow
+PASS: Listening/speaking illustrations stay static and transcription control is retained
+PASS: No uncaught JavaScript errors

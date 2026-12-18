@@ -1,0 +1,455 @@
+TAP version 13
+# Parsed inline scripts: 12
+# Subtest: all inline application scripts parse
+ok 1 - all inline application scripts parse
+  ---
+  duration_ms: 16.078177
+  type: 'test'
+  ...
+# Subtest: first use chooses site voice without erasing practice or rewards
+ok 2 - first use chooses site voice without erasing practice or rewards
+  ---
+  duration_ms: 3.882372
+  type: 'test'
+  ...
+# Subtest: unconfigured service fails closed
+ok 3 - unconfigured service fails closed
+  ---
+  duration_ms: 31.130723
+  type: 'test'
+  ...
+# Subtest: missing access is not allowed to spend provider credits
+ok 4 - missing access is not allowed to spend provider credits
+  ---
+  duration_ms: 0.794682
+  type: 'test'
+  ...
+# Subtest: other origins are rejected
+ok 5 - other origins are rejected
+  ---
+  duration_ms: 0.573948
+  type: 'test'
+  ...
+# Subtest: catalog contains default alias and revision but no provider secret or ID
+ok 6 - catalog contains default alias and revision but no provider secret or ID
+  ---
+  duration_ms: 2.441743
+  type: 'test'
+  ...
+# Subtest: voice/model changes invalidate the server cache identity
+ok 7 - voice/model changes invalidate the server cache identity
+  ---
+  duration_ms: 0.470632
+  type: 'test'
+  ...
+# Subtest: speech uses server voice ID and server key, returns audio
+ok 8 - speech uses server voice ID and server key, returns audio
+  ---
+  duration_ms: 3.580005
+  type: 'test'
+  ...
+# Subtest: arbitrary voice ID and learner audio are not accepted
+ok 9 - arbitrary voice ID and learner audio are not accepted
+  ---
+  duration_ms: 1.607962
+  type: 'test'
+  ...
+# Subtest: unknown model is rejected before provider request
+ok 10 - unknown model is rejected before provider request
+  ---
+  duration_ms: 1.098292
+  type: 'test'
+  ...
+# Subtest: provider error returns an error rather than a device-voice fallback
+ok 11 - provider error returns an error rather than a device-voice fallback
+  ---
+  duration_ms: 1.386617
+  type: 'test'
+  ...
+# Subtest: client refreshes configuration and changes cache key after server voice change
+ok 12 - client refreshes configuration and changes cache key after server voice change
+  ---
+  duration_ms: 4.999793
+  type: 'test'
+  ...
+# Subtest: service worker excludes private and API requests
+ok 13 - service worker excludes private and API requests
+  ---
+  duration_ms: 0.666128
+  type: 'test'
+  ...
+# Subtest: user-selected voice is the default without any voice variable
+ok 14 - user-selected voice is the default without any voice variable
+  ---
+  duration_ms: 0.28391
+  type: 'test'
+  ...
+# Subtest: explicit server overrides still work
+ok 15 - explicit server overrides still work
+  ---
+  duration_ms: 1.505948
+  type: 'test'
+  ...
+# Subtest: selected voice reaches the speech provider without a separate voice variable
+ok 16 - selected voice reaches the speech provider without a separate voice variable
+  ---
+  duration_ms: 3.289254
+  type: 'test'
+  ...
+# Subtest: preselecting a voice does not bypass missing account authorization
+ok 17 - preselecting a voice does not bypass missing account authorization
+  ---
+  duration_ms: 0.701441
+  type: 'test'
+  ...
+# Subtest: legacy state initializes evidence without changing reviews or mango balance
+ok 18 - legacy state initializes evidence without changing reviews or mango balance
+  ---
+  duration_ms: 9.888435
+  type: 'test'
+  ...
+# Subtest: 10 and 30-minute queues have hard caps and contain only saved due lessons
+ok 19 - 10 and 30-minute queues have hard caps and contain only saved due lessons
+  ---
+  duration_ms: 4.379423
+  type: 'test'
+  ...
+# Subtest: internal warmup does not inject IB-specific phrases
+ok 20 - internal warmup does not inject IB-specific phrases
+  ---
+  duration_ms: 3.60322
+  type: 'test'
+  ...
+# Subtest: new local expression is eligible for recall and library-only one is not
+ok 21 - new local expression is eligible for recall and library-only one is not
+  ---
+  duration_ms: 7.593516
+  type: 'test'
+  ...
+# Subtest: recall writes actual evidence and changes the existing schedule once
+ok 22 - recall writes actual evidence and changes the existing schedule once
+  ---
+  duration_ms: 5.089709
+  type: 'test'
+  ...
+# Subtest: revealing before recall prevents an independent recall even with easy rating
+ok 23 - revealing before recall prevents an independent recall even with easy rating
+  ---
+  duration_ms: 2.215791
+  type: 'test'
+  ...
+# Subtest: paraphrase does not silently become recall of the target expression
+ok 24 - paraphrase does not silently become recall of the target expression
+  ---
+  duration_ms: 2.76384
+  type: 'test'
+  ...
+# Subtest: no attempt or unknown rating cannot award evidence
+ok 25 - no attempt or unknown rating cannot award evidence
+  ---
+  duration_ms: 2.751732
+  type: 'test'
+  ...
+# Subtest: audio-only self review is allowed but labelled spoken and not analyzed
+ok 26 - audio-only self review is allowed but labelled spoken and not analyzed
+  ---
+  duration_ms: 2.571309
+  type: 'test'
+  ...
+# Subtest: changed or unsaved expression cannot inherit an obsolete schedule
+ok 27 - changed or unsaved expression cannot inherit an obsolete schedule
+  ---
+  duration_ms: 2.581735
+  type: 'test'
+  ...
+# Subtest: daily mango limit and honest-effort rewards are unchanged
+ok 28 - daily mango limit and honest-effort rewards are unchanged
+  ---
+  duration_ms: 2.858603
+  type: 'test'
+  ...
+# Subtest: same-day repeated clicks cannot create a spaced retention milestone
+ok 29 - same-day repeated clicks cannot create a spaced retention milestone
+  ---
+  duration_ms: 2.482965
+  type: 'test'
+  ...
+# Subtest: retention requires three separate recall days spanning at least a week
+ok 30 - retention requires three separate recall days spanning at least a week
+  ---
+  duration_ms: 3.885547
+  type: 'test'
+  ...
+# Subtest: changing an expression separates old evidence without erasing history
+ok 31 - changing an expression separates old evidence without erasing history
+  ---
+  duration_ms: 3.410067
+  type: 'test'
+  ...
+# Subtest: reuse has its own self-confirmed evidence and is idempotent
+ok 32 - reuse has its own self-confirmed evidence and is idempotent
+  ---
+  duration_ms: 2.92246
+  type: 'test'
+  ...
+# Subtest: conservative rewrite preserves quantities, uncertainty and the original
+ok 33 - conservative rewrite preserves quantities, uncertainty and the original
+  ---
+  duration_ms: 3.934171
+  type: 'test'
+  ...
+# Subtest: optional style is not labelled as a grammar error
+ok 34 - optional style is not labelled as a grammar error
+  ---
+  duration_ms: 9.29618
+  type: 'test'
+  ...
+# Subtest: targets do not rewrite the meeting or inject a mismatched purpose
+ok 35 - targets do not rewrite the meeting or inject a mismatched purpose
+  ---
+  duration_ms: 3.681749
+  type: 'test'
+  ...
+# Subtest: learning data round-trips inside the existing backup schema
+ok 36 - learning data round-trips inside the existing backup schema
+  ---
+  duration_ms: 5.41534
+  type: 'test'
+  ...
+# Subtest: older state loads with empty personal library and intact default reviews
+ok 37 - older state loads with empty personal library and intact default reviews
+  ---
+  duration_ms: 18.546956
+  type: 'test'
+  ...
+# Subtest: saving adds a due review without modifying source state or awarding mangoes
+ok 38 - saving adds a due review without modifying source state or awarding mangoes
+  ---
+  duration_ms: 4.786389
+  type: 'test'
+  ...
+# Subtest: library-only entry has no review, and can be added to reviews later
+ok 39 - library-only entry has no review, and can be added to reviews later
+  ---
+  duration_ms: 7.694247
+  type: 'test'
+  ...
+# Subtest: edits to context and notes preserve schedule; wording changes reset due level only
+ok 40 - edits to context and notes preserve schedule; wording changes reset due level only
+  ---
+  duration_ms: 6.871752
+  type: 'test'
+  ...
+# Subtest: case, punctuation and whitespace duplicates are rejected for manual and built-in phrases
+ok 41 - case, punctuation and whitespace duplicates are rejected for manual and built-in phrases
+  ---
+  duration_ms: 5.518517
+  type: 'test'
+  ...
+# Subtest: validation rejects blank, oversized, malformed and duplicate ID content
+ok 42 - validation rejects blank, oversized, malformed and duplicate ID content
+  ---
+  duration_ms: 4.20476
+  type: 'test'
+  ...
+# Subtest: Unicode, punctuation, and literal HTML are saved unchanged as text
+ok 43 - Unicode, punctuation, and literal HTML are saved unchanged as text
+  ---
+  duration_ms: 4.099531
+  type: 'test'
+  ...
+# Subtest: source installation and backup validation preserve manual content and review records
+ok 44 - source installation and backup validation preserve manual content and review records
+  ---
+  duration_ms: 26.758831
+  type: 'test'
+  ...
+# Subtest: reset removes personal entries from registered content
+ok 45 - reset removes personal entries from registered content
+  ---
+  duration_ms: 5.734332
+  type: 'test'
+  ...
+# Subtest: delete clears reviews and paused references but preserves session history and rewards
+ok 46 - delete clears reviews and paused references but preserves session history and rewards
+  ---
+  duration_ms: 11.45755
+  type: 'test'
+  ...
+# Subtest: recall uses context without revealing expression and ratings apply
+ok 47 - recall uses context without revealing expression and ratings apply
+  ---
+  duration_ms: 16.332326
+  type: 'test'
+  ...
+# Subtest: personal feedback does not invent banker goals or hypothetical-commitment rules
+ok 48 - personal feedback does not invent banker goals or hypothetical-commitment rules
+  ---
+  duration_ms: 5.953405
+  type: 'test'
+  ...
+# Subtest: internal title overrides the legacy bank audience default
+ok 49 - internal title overrides the legacy bank audience default
+  ---
+  duration_ms: 4.619507
+  type: 'test'
+  ...
+# Subtest: 10 and 30 minute internal sessions use the agenda and colleague dialogue
+ok 50 - 10 and 30 minute internal sessions use the agenda and colleague dialogue
+  ---
+  duration_ms: 3.306271
+  type: 'test'
+  ...
+# Subtest: a plan with a nonbank audience does not default to IB language
+ok 51 - a plan with a nonbank audience does not default to IB language
+  ---
+  duration_ms: 0.639857
+  type: 'test'
+  ...
+# Subtest: explicit meeting type wins over inferred type
+ok 52 - explicit meeting type wins over inferred type
+  ---
+  duration_ms: 0.567228
+  type: 'test'
+  ...
+# Subtest: client, investor, and general role choices produce distinct labels
+ok 53 - client, investor, and general role choices produce distinct labels
+  ---
+  duration_ms: 1.222138
+  type: 'test'
+  ...
+# Subtest: explicit valuation or capital focus works for an internal team
+ok 54 - explicit valuation or capital focus works for an internal team
+  ---
+  duration_ms: 1.323011
+  type: 'test'
+  ...
+# Subtest: approved source remains unchanged and is labeled as material
+ok 55 - approved source remains unchanged and is labeled as material
+  ---
+  duration_ms: 0.618736
+  type: 'test'
+  ...
+# Subtest: meeting type changes signature; old snapshots are not overwritten
+ok 56 - meeting type changes signature; old snapshots are not overwritten
+  ---
+  duration_ms: 4.108574
+  type: 'test'
+  ...
+# Subtest: meeting selector and one-time rehearsal note are wired into UI
+ok 57 - meeting selector and one-time rehearsal note are wired into UI
+  ---
+  duration_ms: 2.998645
+  type: 'test'
+  ...
+# Subtest: no upload without separate recording consent
+ok 58 - no upload without separate recording consent
+  ---
+  duration_ms: 7.440603
+  type: 'test'
+  ...
+# Subtest: consented recording becomes editable unpolished text with a saved snapshot
+ok 59 - consented recording becomes editable unpolished text with a saved snapshot
+  ---
+  duration_ms: 81.657629
+  type: 'test'
+  ...
+# Subtest: already typed text never replaced or re-submitted
+ok 60 - already typed text never replaced or re-submitted
+  ---
+  duration_ms: 1.465647
+  type: 'test'
+  ...
+# Subtest: recording completion triggers automatic transcription
+ok 61 - recording completion triggers automatic transcription
+  ---
+  duration_ms: 7.99943
+  type: 'test'
+  ...
+# Subtest: cancellation and retry never overwrite later recording
+ok 62 - cancellation and retry never overwrite later recording
+  ---
+  duration_ms: 2.544859
+  type: 'test'
+  ...
+# Subtest: navigation while pending does not write the old transcript into next exercise
+ok 63 - navigation while pending does not write the old transcript into next exercise
+  ---
+  duration_ms: 1.643005
+  type: 'test'
+  ...
+# Subtest: provider failure preserves audio and manual entry
+ok 64 - provider failure preserves audio and manual entry
+  ---
+  duration_ms: 1.995598
+  type: 'test'
+  ...
+# Subtest: missing passphrase and oversized files do not make requests
+ok 65 - missing passphrase and oversized files do not make requests
+  ---
+  duration_ms: 2.102059
+  type: 'test'
+  ...
+# Subtest: opt-out prevents later automatic capture uploads
+ok 66 - opt-out prevents later automatic capture uploads
+  ---
+  duration_ms: 1.356302
+  type: 'test'
+  ...
+# Subtest: actual recorder and import retain current blob; UI and cache are updated
+ok 67 - actual recorder and import retain current blob; UI and cache are updated
+  ---
+  duration_ms: 2.054767
+  type: 'test'
+  ...
+# Subtest: transcribes using Scribe; returns unedited wording
+ok 68 - transcribes using Scribe; returns unedited wording
+  ---
+  duration_ms: 58.251653
+  type: 'test'
+  ...
+# Subtest: unconfigured, unauthorized, cross-origin, and wrong method never spend credits
+ok 69 - unconfigured, unauthorized, cross-origin, and wrong method never spend credits
+  ---
+  duration_ms: 2.696809
+  type: 'test'
+  ...
+# Subtest: invalid or oversized audio is rejected before upload
+ok 70 - invalid or oversized audio is rejected before upload
+  ---
+  duration_ms: 38.58024
+  type: 'test'
+  ...
+# Subtest: Safari and Chromium media formats accepted
+ok 71 - Safari and Chromium media formats accepted
+  ---
+  duration_ms: 4.342138
+  type: 'test'
+  ...
+# Subtest: API permission failures show actionable advice without leaking provider messages
+ok 72 - API permission failures show actionable advice without leaking provider messages
+  ---
+  duration_ms: 2.133988
+  type: 'test'
+  ...
+# Subtest: usage limit, timeout, empty and excessive transcripts are explicit errors
+ok 73 - usage limit, timeout, empty and excessive transcripts are explicit errors
+  ---
+  duration_ms: 7.14753
+  type: 'test'
+  ...
+# Subtest: limits repeat transcription requests per function instance
+ok 74 - limits repeat transcription requests per function instance
+  ---
+  duration_ms: 25.639839
+  type: 'test'
+  ...
+1..74
+# tests 74
+# suites 0
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 342.299572

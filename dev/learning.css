@@ -1,0 +1,38 @@
+/* Quiet additions to the established white / olive interface. */
+.learn-brief-line,.learn-summary-line{font-size:14px;color:#55633c;display:flex;gap:8px;align-items:center;margin:0 0 20px}
+.learn-recall-context{background:#f4f6ee;border:1px solid #dde3d1;border-radius:18px;padding:22px;margin:18px 0 16px}
+.learn-recall-context p{font-size:20px;line-height:1.55;color:#293624;margin:12px 0 0}
+.learn-single-note{font-size:14px;color:#64715a;margin:16px 0 24px}
+.learn-rating{border-top:1px solid #e1e7d8;padding:20px 0 8px;margin-top:20px}
+.learn-rating-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.learn-rating-buttons .btn{padding:12px 5px;font-size:14px;min-height:44px;white-space:normal}
+.learn-rating .selected{background:#627435;color:white;border-color:#627435}
+.learn-rating .btn:disabled{opacity:.4;cursor:not-allowed}
+.learn-rating .check-row{font-size:13px;color:#626c58}
+.learn-transcript blockquote{font-size:18px;line-height:1.65;margin:12px 0;padding:0;border:0;color:#343c30;overflow-wrap:anywhere}
+.learn-coach{background:#f5f7f0;border-radius:16px;padding:18px;margin:18px 0}
+.learn-feedback-title,.learn-rewrite-actions{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.learn-feedback-title .chip{font-size:11px;background:#e8eedb;color:#435429}
+.learn-rewrite{font-size:19px;font-weight:600;line-height:1.55;color:#354722;margin:14px 0}
+.learn-reason,.learn-neutral{font-size:14px;line-height:1.6;color:#58624d;margin:0 0 10px}
+.learn-attempts,.learn-ai,.learn-target-hint{padding:14px 0;border-top:1px solid #e0e6d9;margin-top:12px;font-size:14px}
+.learn-ai summary,.learn-attempts summary,.learn-history>summary,.learn-target-hint summary{cursor:pointer;color:#536635;font-weight:600;min-height:32px}
+.learn-ai p,.learn-attempts p,.learn-target-hint p{font-size:14px;line-height:1.6;margin:10px 0;overflow-wrap:anywhere}
+.learn-ai input[type=password]{width:100%;margin:8px 0}
+.learn-ai .check-row{margin:10px 0}.learn-attempts>div{margin:16px 0}.learn-used{margin:20px 0;font-size:14px;align-items:flex-start}
+.learn-used small{display:block;color:#68715f;font-weight:400;margin-top:7px}
+.learn-garden{padding:24px;border:1px solid #dbe3cf;border-radius:22px;background:#fff;margin-bottom:22px}
+.learn-garden h2{font-size:23px;letter-spacing:-.5px;margin:0}.learn-garden>.muted{margin:10px 0 22px;font-size:14px}
+.garden-plots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.garden-plot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 6px 14px;background:#f6f7f2;border:1px dashed #d6ddca;border-radius:14px}
+.garden-plot.grown{background:#f5f7e9;border-style:solid;border-color:#c7d3aa}
+.garden-plot strong{font-size:25px;color:#425526}.garden-plot span{font-size:11px;line-height:1.4;color:#647052}
+.garden-sprout{height:40px;display:flex;align-items:center;justify-content:center}.garden-sprout .mango-icon{width:32px;height:38px}.garden-sprout .icon{width:25px;height:25px;color:#a1ae8f}
+.learn-progress-row{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:14px;border:0;border-top:1px solid #e7ebe0;background:white;padding:18px 0;cursor:pointer}
+.learn-progress-row strong{display:block;font-size:15px;line-height:1.5;color:#35402c}.learn-progress-row small{display:block;font-size:11px;color:#697260;margin-top:4px}
+.learn-stage{font-size:11px;padding:5px 9px;border-radius:20px;background:#eef3e4;color:#53682d;white-space:nowrap}.learn-stage.revisit{background:#fff1d8;color:#80652b}
+.learn-library-progress .between{margin-bottom:12px}.learn-library-progress h3{font-size:20px}
+.learn-history{margin-top:25px}.learn-history>.page-heading{margin-top:28px}.learning-settings>details{margin:18px 0;font-size:13px}.learning-settings>details p{line-height:1.6}.learning-settings .chip{font-size:11px}
+@media(max-width:500px){.learn-garden{padding:20px 16px}.learn-garden h2{font-size:20px}.garden-plots{gap:6px}.garden-plot{padding:14px 4px 12px}.learn-library-progress{padding:20px 16px}.learn-progress-row{gap:8px}.learn-feedback-title{gap:7px}.learn-recall-context{padding:20px}}
+
+.flow-wording.learn-transcript{padding:20px 16px}.learn-transcript .learn-coach{padding:16px;margin:16px 0}.learn-transcript .learn-ai{padding-bottom:0}.learn-transcript .learn-reason{font-size:14px;line-height:1.55}

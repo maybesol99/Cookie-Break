@@ -2,27 +2,23 @@
  * Deployment: Node 22+ Netlify Functions; secrets are server-side environment vars.
  * The in-memory limiter is per instance, not an account-wide billing quota.
  */
-import { registry } from './_shared/voice-config.mjs';
-import { timingSafeEqual } from 'node:crypto';
+import { registry, authorize, audioAccessMode } from './_shared/voice-config.mjs';
 const buckets = new Map();
 function json(status, error) {return new Response(JSON.stringify({error}),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}
-function equal(a,b){const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y);}
 export default async function handler(request, context={}) {
  if(request.method!=='POST')return json(405,'Use POST to request an example.');
- const apiKey=process.env.ELEVENLABS_API_KEY, access=process.env.COOKIE_VOICE_ACCESS;
+ const denied=authorize(request);if(denied)return denied;
+ const apiKey=process.env.ELEVENLABS_API_KEY;
  let voices;try{voices=registry();}catch{return json(503,'The server voice registry is not valid.');}
  let voiceId=voices[0]?.id;
- if(!apiKey||!voiceId||!access||access.length<16)return json(503,'Natural voice is not configured. The site owner needs to set up the included voice service.');
+ if(!voiceId)return json(503,'No site voice is configured.');
  if(!/^[a-zA-Z0-9_-]{6,120}$/.test(voiceId))return json(503,'The server voice ID is not valid.');
- const authorization=request.headers.get('authorization')||'';
- if(!equal(authorization,'Bearer '+access))return json(401,'The site access passphrase is missing or incorrect.');
- const origin=request.headers.get('origin');
- if(origin&&origin!==new URL(request.url).origin)return json(403,'Only requests from this site are accepted.');
  if(!(request.headers.get('content-type')||'').includes('application/json'))return json(415,'Send a JSON object containing the phrase.');
  let raw;try{raw=await request.text();}catch{return json(400,'The request could not be read.');}
  if(raw.length>7000)return json(413,'The phrase request is too large.');
  let body;try{body=JSON.parse(raw);}catch{return json(400,'The request is not valid JSON.');}
  if(!body||typeof body.text!=='string'||body.text.trim().length<2||body.text.length>2500)return json(400,'Use a phrase between 2 and 2500 characters.');
+ if(audioAccessMode()==='public'&&body.text.length>1200)return json(400,'Use an example under 1200 characters in password-free mode.');
  if(Object.keys(body).some(k=>!['text','voice','delivery'].includes(k)))return json(400,'Only phrase text and configured voice/delivery choices are accepted. Do not send recordings, keys or meeting files.');
  if(body.voice!==undefined&&typeof body.voice!=='string')return json(400,'Invalid voice choice.');
  const choice=body.voice?voices.find(v=>v.key===body.voice):voices[0];
@@ -55,3 +51,7 @@ export default async function handler(request, context={}) {
   return new Response(audio,{status:200,headers:{'Content-Type':'audio/mpeg','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Audio-Source':'AI-generated'}});
  }catch(error){return json(error.name==='TimeoutError'||error.name==='AbortError'?504:502,'The voice service did not respond. No device-voice fallback was played automatically.');}
 }
+
+// Distributed Netlify rate limits. The retained in-memory budget is supplemental.
+// Explicit path preserves the existing frontend URL and avoids a second alias.
+export const config={path:'/.netlify/functions/speech',rateLimit:{windowLimit:12,windowSize:60,aggregateBy:['ip','domain']}};

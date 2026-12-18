@@ -1,3 +1,7 @@
+# Current update: v2.1.1
+
+See [PASSWORD-FREE-AUDIO.md](PASSWORD-FREE-AUDIO.md) first. Password-free audio is an explicit server opt-in; prior setup notes below describe private mode. API credentials remain server-side.
+
 # Latest update: tail-only animation
 
 Cookie stays still; only his tail wags. Replace `public/index.html` and `public/sw.js` from **CookieBreak-Tail-Only.zip**. See **TAIL-UPDATE.md** for verification, update instructions and limitations. Manual expressions, transcription, ElevenLabs settings and progress storage are unchanged.

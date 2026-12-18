@@ -1,0 +1,12 @@
+PASS: Personal collection, accessible editor, and blank-phrase validation work
+PASS: Saving registers expression, makes it due, and awards no mangoes
+PASS: Manual phrase enters Listen/Speak/Review, retains transcription toggle, and saves practice
+PASS: Context-only edits preserve schedule and reopening restores expressions and history
+PASS: Duplicate prevention opens the existing expression without another review card
+PASS: Wording edits explicitly restart the review schedule
+PASS: Library-only saving does not enter the active review queue
+PASS: Recall hides the phrase until reveal, then schedules the next review
+PASS: Literal markup stays text, and confirmed deletion removes only the chosen item
+PASS: Unsaved changes require confirmation before closing
+PASS: Expression collection and editor fit 320/390/430/1440-pixel layouts
+PASS: No uncaught browser errors

@@ -1,0 +1,19 @@
+PASS: Build version and integrated-review setting are visible in Settings
+PASS: New session starts with context-only recall before the meeting, without leaking the target
+PASS: Unrated answer cannot advance the recall schedule; a specific correction is shown
+PASS: Retry retains the original response and displays it alongside the new attempt
+PASS: A completed warmup updates the existing due date and stores separate evidence
+PASS: Hint state and recall rating survive reload; warmup then returns to the meeting opening
+PASS: Corrected wording saves through the existing manual-expression editor and review queue
+PASS: Full meeting sequence and existing daily mango reward complete after warmup
+PASS: Growth page separates practice, independent recall, delayed retention and self-confirmed reuse
+PASS: Transcripts remain editable; HTML is escaped and numerical meaning is retained
+PASS: Internal meeting excludes banker language and offers the recalled phrase at a matching closing moment
+PASS: Editing a phrase resets its evidence status without deleting historic attempts or rewards
+PASS: Local persistence retains personal wording and the new learning data
+PASS: 30-minute session caps recalls at four; skipping does not reschedule or award mangoes
+PASS: Integrated reviews can be disabled while the original meeting flow remains available
+PASS: Existing recording import auto-transcribes and feeds the new correction panel without retyping
+PASS: Optional AI review uses the existing endpoint, validates exact quotes and never stores the passphrase in backups
+PASS: Growth screens have no horizontal overflow at 320, 390, 430 and 1440 pixels
+PASS: No uncaught JavaScript errors in the tested workflows

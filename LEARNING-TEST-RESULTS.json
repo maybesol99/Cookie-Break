@@ -1,0 +1,15 @@
+{
+  "version": "2.1.0",
+  "codeTestsPassed": 74,
+  "learningBrowserCheckGroupsPassed": 19,
+  "manualBrowserCheckGroupsPassed": 12,
+  "tailBrowserCheckGroupsPassed": 8,
+  "blocked": [
+    "Real-origin browser storage test: ERR_BLOCKED_BY_ADMINISTRATOR"
+  ],
+  "limits": [
+    "In-memory Chromium; storage, HTTPS/media capability and provider responses mocked.",
+    "Physical iPhone, Safari, real provider audio quality and live deployment not tested."
+  ],
+  "backendUnchanged": true
+}

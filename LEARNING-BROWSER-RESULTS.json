@@ -1,0 +1,25 @@
+{
+  "passed": 19,
+  "checks": [
+    "Build version and integrated-review setting are visible in Settings",
+    "New session starts with context-only recall before the meeting, without leaking the target",
+    "Unrated answer cannot advance the recall schedule; a specific correction is shown",
+    "Retry retains the original response and displays it alongside the new attempt",
+    "A completed warmup updates the existing due date and stores separate evidence",
+    "Hint state and recall rating survive reload; warmup then returns to the meeting opening",
+    "Corrected wording saves through the existing manual-expression editor and review queue",
+    "Full meeting sequence and existing daily mango reward complete after warmup",
+    "Growth page separates practice, independent recall, delayed retention and self-confirmed reuse",
+    "Transcripts remain editable; HTML is escaped and numerical meaning is retained",
+    "Internal meeting excludes banker language and offers the recalled phrase at a matching closing moment",
+    "Editing a phrase resets its evidence status without deleting historic attempts or rewards",
+    "Local persistence retains personal wording and the new learning data",
+    "30-minute session caps recalls at four; skipping does not reschedule or award mangoes",
+    "Integrated reviews can be disabled while the original meeting flow remains available",
+    "Existing recording import auto-transcribes and feeds the new correction panel without retyping",
+    "Optional AI review uses the existing endpoint, validates exact quotes and never stores the passphrase in backups",
+    "Growth screens have no horizontal overflow at 320, 390, 430 and 1440 pixels",
+    "No uncaught JavaScript errors in the tested workflows"
+  ],
+  "limits": "In-memory Chromium with mocked storage, HTTPS capability, media capability and transcription/AI responses; no real iPhone, Safari or real provider calls. Screenshots use fictional test practice."
+}

@@ -53,3 +53,5 @@ export default async function handler(request, context={}) {
   return response(200,{text,source:'elevenlabs_scribe_v2'});
  }catch(error){return response(error?.name==='TimeoutError'||error?.name==='AbortError'?504:502,{error:'Transcription could not finish. Your recording is still available for playback; retry or type your wording.'});}
 }
+
+export const config={path:'/.netlify/functions/transcribe',rateLimit:{windowLimit:6,windowSize:60,aggregateBy:['ip','domain']}};

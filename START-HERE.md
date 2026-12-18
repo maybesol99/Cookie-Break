@@ -1,3 +1,7 @@
+# Latest: optional password-free audio
+
+Follow [PASSWORD-FREE-AUDIO.md](PASSWORD-FREE-AUDIO.md) for the v2.1.1 update. Do not delete your ElevenLabs API key. Keep the existing setup private unless you deliberately set COOKIE_AUDIO_ACCESS_MODE=public and configure a provider credit quota.
+
 # Latest update: tail-only animation
 
 Cookie stays still; only his tail wags. Replace `public/index.html` and `public/sw.js` from **CookieBreak-Tail-Only.zip**. See **TAIL-UPDATE.md** for verification, update instructions and limitations. Manual expressions, transcription, ElevenLabs settings and progress storage are unchanged.

@@ -106,7 +106,7 @@ test('client refreshes configuration and changes cache key after server voice ch
  const start=html.indexOf('let cookieServerVoiceConfig=null');
  const end=html.indexOf('const audioBase=',start);
  let revision='version-a';let calls=0;let clock=1000;
- const context={voiceAccess:()=>access,location:{protocol:'https:'},Date:{now:()=>clock},
+ const context={voiceAccess:()=>access,cookieAudioInfo:{accessMode:'passphrase'},cookieRequireAudio:async()=>({Authorization:'Bearer '+access}),location:{protocol:'https:'},Date:{now:()=>clock},
   state:{profile:{neuralVoice:'default'}},flow:{},persist:()=>{},AbortSignal,
   fetch:async()=>{calls++;return new Response(JSON.stringify({voices:[{key:'default',label:'Configured example voice'}],revision}),{headers:{'Content-Type':'application/json'}});}};
  vm.createContext(context);vm.runInContext(html.slice(start,end),context);
